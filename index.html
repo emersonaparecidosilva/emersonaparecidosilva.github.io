@@ -138,8 +138,8 @@
       <h1>Emerson Silva</h1>
       <p class="role">Data Analytics · Data Science · Power BI</p>
       <div class="stats">
-        <div class="stat"><span class="stat-num">13</span><span class="stat-label">projetos</span></div>
-        <div class="stat"><span class="stat-num">2</span><span class="stat-label">linguagens</span></div>
+        <div class="stat"><span class="stat-num">14</span><span class="stat-label">projetos</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">linguagens</span></div>
       </div>
       <div class="links">
         <a class="link-btn" href="https://github.com/emersonaparecidosilva" target="_blank">⌥ GitHub</a>
@@ -155,18 +155,28 @@
 
   <div class="filters">
     <button class="filter-btn active" onclick="filterCards(this)" data-lang="all">Todos</button>
-    <button class="filter-btn" data-lang="HTML" onclick="filterCards(this)">HTML</button><button class="filter-btn" data-lang="Python" onclick="filterCards(this)">Python</button>
+    <button class="filter-btn" data-lang="HTML" onclick="filterCards(this)">HTML</button><button class="filter-btn" data-lang="JavaScript" onclick="filterCards(this)">JavaScript</button><button class="filter-btn" data-lang="Python" onclick="filterCards(this)">Python</button>
   </div>
 
   <main>
     <div class="grid">
+    <div class="card" data-lang="JavaScript">
+      <div class="card-top" style="background:#f0e04d"></div>
+      <div class="card-body">
+        <div class="card-lang">JavaScript</div>
+        <h3><a href="https://github.com/emersonaparecidosilva/printtools" target="_blank">printtools</a></h3>
+        <p>Portal de Ferramentas para Impressão</p>
+        <div class="card-footer"><span class="pill">JavaScript</span><span class="upd">2026-12-13</span></div>
+        <div class="card-actions"><a class="detail-btn" href="https://github.com/emersonaparecidosilva/printtools" target="_blank">ver no GitHub →</a></div>
+      </div>
+    </div>
     <div class="card" data-lang="HTML">
       <div class="card-top" style="background:#f07a4d"></div>
       <div class="card-body">
         <div class="card-lang">HTML</div>
         <h3><a href="https://github.com/emersonaparecidosilva/linkten" target="_blank">linkten</a></h3>
-        <p>Cópia do Linktree</p>
-        <div class="card-footer"><span class="pill">HTML</span><span class="upd">2026-12-04</span></div>
+        <p>Agregador de Links inspirado no Linktree, feito com Flask e MongoDB</p>
+        <div class="card-footer"><span class="pill">HTML</span><span class="upd">2026-12-13</span></div>
         <div class="card-actions"><button class="detail-btn" onclick="showReadme('linkten')">ver detalhes →</button></div>
       </div>
     </div>
@@ -293,7 +303,7 @@
   </main>
 
   <footer>
-    atualizado automaticamente via github actions &nbsp;·&nbsp; 13 repositórios
+    atualizado automaticamente via github actions &nbsp;·&nbsp; 14 repositórios
   </footer>
 
   <!-- MODAL -->
@@ -314,8 +324,108 @@
 
   <script>
     const readmes = {
-  "linkten": `��#   l i n k t e n  
- `,
+  "linkten": `# 🔗 Linktree Clone (Flask + Vercel + MongoDB)
+
+Um agregador de links dinâmico, leve e personalizável inspirado no **Linktree**, com modo de visualização em grade estilo **Menu Iniciar do Windows 11**. Desenvolvido em **Python (Flask)** como *Serverless Functions* na **Vercel** e persistência de dados no **MongoDB Atlas**.
+
+---
+
+## ✨ Funcionalidades
+
+### 🌐 Página Pública (\`/<username>\`)
+* **Dois Modos de Visualização:**
+  * **Modo Lista (Clássico):** Botões empilhados verticalmente com efeito *glassmorphism* e hover animado.
+  * **Modo Grade (Windows 11):** Agrupa os botões em painéis translúcidos separados por **Categoria** (itens sem categoria vão para *Geral*), extraindo automaticamente o *favicon* de cada site ou exibindo ícone de anotação.
+* **Botões de Link Direto e Caixas de Texto (Modal):**
+  * **Link Direto:** Redireciona o visitante para a URL configurada em uma nova aba.
+  * **Caixa de Texto (Modal):** Abre uma janela de diálogo com instruções, comandos, chaves PIX ou avisos, preservando quebras de linha, com botão de **Copiar texto** (1 clique) e botão opcional de **Acessar Link**.
+* **Alternância de Tema (Claro / Escuro):**
+  * Carrega o tema padrão definido pelo dono do perfil, permitindo também que o visitante alterne entre *Light* e *Dark* em tempo real no topo da página.
+* **Barra de Atalhos Rápidos no Topo:**
+  * Alternar Tema (\`Sol/Lua\`), Alternar Visualização (\`Lista/Grade\`), Acesso direto ao Painel Admin (\`Engrenagem\`, já carregando o perfil atual) e atalho para anotações externas (**Notas / Padeas**).
+
+### 🛠️ Painel Administrativo (\`/\`)
+* **Criação e Edição Rápida (Upsert):**
+  * Botão **Carregar** (ou acesso via \`/?edit=<username>\`) que busca os dados existentes no MongoDB e preenche todo o formulário automaticamente para edição sem precisar redigitar.
+* **Reordenação Intuitiva:**
+  * Mova os botões para cima ou para baixo usando as setas (\`↑\` / \`↓\`) ou arraste e solte (*Drag and Drop*) pela alça \`⋮⋮\`.
+* **Categorização Inteligente:**
+  * Campo opcional de **Categoria** com menu suspenso customizado que sugere automaticamente categorias já utilizadas em outros botões da mesma página.
+* **Proteção por Senha:**
+  * A gravação no banco de dados é protegida pela variável de ambiente \`ADMIN_PASSWORD\`.
+
+---
+
+## 📁 Estrutura do Projeto
+
+\`\`\`text
+meu-linktree/
+├── api/
+│   ├── index.py              # Backend Flask (rotas Admin, API JSON e Perfil)
+│   └── templates/
+│       ├── admin.html        # Painel de gerenciamento e ordenação
+│       └── profile.html      # Vitrine pública (Lista + Grade Win11 + Modais)
+├── .env                      # Variáveis de ambiente locais (não versionar)
+├── requirements.txt          # Dependências Python
+└── vercel.json               # Configuração de rotas Serverless da Vercel
+\`\`\`
+
+---
+
+## 🚀 Como Rodar Localmente
+
+### Pré-requisitos
+* **Python 3.9+** instalado
+* Uma conta gratuita no **MongoDB Atlas** com a string de conexão (\`MONGO_URI\`)
+
+### Passo a Passo (Windows / PowerShell)
+
+1. **Acesse a pasta do projeto:**
+   \`\`\`powershell
+   cd meu-linktree
+   \`\`\`
+
+2. **Crie e ative o ambiente virtual (\`venv\`):**
+   \`\`\`powershell
+   python -m venv venv
+   .\\venv\\Scripts\\Activate.ps1
+   \`\`\`
+   > *Caso o PowerShell bloqueie a execução de scripts, execute antes:*
+   > \`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass\`
+
+3. **Instale as dependências:**
+   \`\`\`powershell
+   pip install -r requirements.txt
+   \`\`\`
+
+4. **Configure as variáveis de ambiente:**
+   Crie um arquivo chamado \`.env\` na raiz do projeto (\`meu-linktree\\.env\`) com o seguinte conteúdo:
+   \`\`\`env
+   MONGO_URI=mongodb+srv://<usuario>:<senha>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+   ADMIN_PASSWORD=sua_senha_de_admin
+   SECRET_KEY=uma_chave_secreta_aleatoria
+   \`\`\`
+
+5. **Inicie o servidor local:**
+   \`\`\`powershell
+   python api\\index.py
+   \`\`\`
+
+6. **Acesse no navegador:**
+   * **Painel Admin:** \`http://127.0.0.1:5000\`
+   * **Página Pública:** \`http://127.0.0.1:5000/<seu-username>\`
+
+---
+
+## ☁️ Deploy na Vercel
+
+1. Suba o projeto para um repositório no **GitHub** (lembre-se de adicionar \`.env\` e \`venv/\` no \`.gitignore\`).
+2. Importe o repositório no painel da **Vercel**.
+3. Em **Settings > Environment Variables**, adicione as mesmas chaves do seu \`.env\`:
+   * \`MONGO_URI\`
+   * \`ADMIN_PASSWORD\`
+   * \`SECRET_KEY\`
+4. Clique em **Deploy**.`,
   "centralizador-vercel": `﻿# centralizador-vercel
 `,
   "centralizador-simples": `# 🗂️ Centralizador de Projetos (Versão Simples)
